@@ -1,0 +1,126 @@
+import 'package:admin_app/controller/orders/archiveorders_controller.dart';
+import 'package:admin_app/core/constant/appcolor.dart';
+import 'package:admin_app/core/constant/routes.dart';
+import 'package:admin_app/data/model/ordersmodel.dart';
+import 'package:admin_app/view/widget/rating_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:jiffy/jiffy.dart';
+
+class CardArchiveOrders extends GetView<ArchiveOrdersController> {
+  final OrdersModel ordersModel;
+  const CardArchiveOrders({super.key, required this.ordersModel});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Container(
+        padding: const EdgeInsets.all(15),
+        margin: const EdgeInsets.all(5),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4.5,
+          children: [
+            Row(
+              children: [
+                Text(
+                  "Order Number : ${ordersModel.ordersId} ",
+                  style: const TextStyle(
+                      fontSize: 22, fontWeight: FontWeight.bold),
+                ),
+                const Spacer(),
+                Text(
+                  Jiffy.parse(ordersModel.ordersDatetime!).fromNow(),
+                  style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: AppColor.red),
+                ),
+              ],
+            ),
+            const Divider(),
+            Text(
+              "Order Address : ${ordersModel.ordersAddress}",
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              "Order Tyep : ${controller.getorderType(ordersModel.ordersType.toString())}",
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              "Order PaymentMethod : ${controller.getpaymentMethod(ordersModel.ordersPaymentmethod.toString())}",
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              "Order Price :  ${ordersModel.ordersPrice} ",
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              "Order DeliveryPrice : ${ordersModel.ordersDeliveryprice}",
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              "Order Status : ${controller.getStatus(ordersModel.orderStatus.toString())} ",
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            const Divider(
+              color: AppColor.black,
+            ),
+            Row(
+              children: [
+                Text(
+                  "Total Price : ${ordersModel.orderTotalprice}",
+                  style: const TextStyle(
+                      color: AppColor.red,
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold),
+                ),
+                const Spacer(),
+                Column(
+                  children: [
+                    MaterialButton(
+                      minWidth: 120,
+                      color: AppColor.primaryColor,
+                      textColor: AppColor.white,
+                      onPressed: () {
+                        Get.toNamed(AppRoutes.detailsorder, arguments: {
+                          "ordersmodel": ordersModel,
+                        });
+                      },
+                      child: const Text(
+                        "Details",
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    if (ordersModel.ordersRate == 0 &&
+                        ordersModel.ordersNote == "none")
+                      MaterialButton(
+                        minWidth: 120,
+                        color: AppColor.primaryColor,
+                        textColor: AppColor.white,
+                        onPressed: () async {
+                          ratingorder(context, ordersModel.ordersId.toString());
+                        },
+                        child: const Text(
+                          "Rating",
+                          style: TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
