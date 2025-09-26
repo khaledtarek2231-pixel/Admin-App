@@ -27,6 +27,9 @@ class MyLanguage extends GetView<LocalController> {
 
                   Get.toNamed(AppRoutes.login);
                 }),
+            SizedBox(
+              height: 8,
+            ),
             CustomButtonLanguage(
                 textbutton: "English",
                 onPressed: () {

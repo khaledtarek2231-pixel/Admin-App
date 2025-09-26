@@ -8,7 +8,7 @@ import 'package:admin_app/view/screen/homescreen.dart';
 import 'package:admin_app/view/screen/items/itemsAdd.dart';
 import 'package:admin_app/view/screen/items/itemsEdite.dart';
 import 'package:admin_app/view/screen/items/itemsView.dart';
-import 'package:admin_app/view/screen/logout.dart';
+import 'package:admin_app/view/screen/settingslogout.dart';
 import 'package:admin_app/view/screen/onboarding.dart';
 import 'package:admin_app/view/screen/orders/archive.dart';
 import 'package:admin_app/view/screen/forgetpasswordpage/forgetpassword.dart';

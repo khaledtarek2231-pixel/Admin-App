@@ -48,6 +48,7 @@ class SettingsLogOutPage extends StatelessWidget {
               height: 60,
             ),
             Card(
+              elevation: 30.4,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: Column(
@@ -62,7 +63,7 @@ class SettingsLogOutPage extends StatelessWidget {
                         "Pending Orders".tr,
                         style: const TextStyle(
                             color: Colors.black,
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold),
                       ),
                       trailing: const Icon(Icons.pending_outlined),
@@ -73,7 +74,7 @@ class SettingsLogOutPage extends StatelessWidget {
                         "Accepted Orders".tr,
                         style: const TextStyle(
                             color: Colors.black,
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold),
                       ),
                       trailing: Icon(Icons.ads_click_sharp),
@@ -86,7 +87,7 @@ class SettingsLogOutPage extends StatelessWidget {
                         "Archive Orders".tr,
                         style: const TextStyle(
                             color: Colors.black,
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold),
                       ),
                       trailing: const Icon(Icons.archive_outlined),
@@ -113,7 +114,7 @@ class SettingsLogOutPage extends StatelessWidget {
                         "Contact Us".tr,
                         style: const TextStyle(
                             color: Colors.black,
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold),
                       ),
                       trailing: const Icon(Icons.phone_callback_outlined),
@@ -126,7 +127,7 @@ class SettingsLogOutPage extends StatelessWidget {
                         "Logout".tr,
                         style: const TextStyle(
                             color: Colors.black,
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold),
                       ),
                       trailing: const Icon(Icons.logout_outlined),
@@ -139,12 +140,13 @@ class SettingsLogOutPage extends StatelessWidget {
               height: 40,
             ),
             Card(
+              elevation: 30.4,
               child: Column(
                 children: [
                   Text(
                     "Change Language".tr,
                     style: const TextStyle(
-                        fontSize: 23,
+                        fontSize: 25,
                         fontWeight: FontWeight.bold,
                         fontFamily: "snas",
                         color: AppColor.primaryColortwo),
@@ -155,7 +157,7 @@ class SettingsLogOutPage extends StatelessWidget {
                           ? const Text(
                               "العربية",
                               style: TextStyle(
-                                  fontSize: 20,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.bold,
                                   fontFamily: "snas",
                                   color: AppColor.red),
@@ -163,7 +165,7 @@ class SettingsLogOutPage extends StatelessWidget {
                           : const Text(
                               "العربية",
                               style: TextStyle(
-                                  fontSize: 20,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.bold,
                                   fontFamily: "snas",
                                   color: AppColor.black),
@@ -198,7 +200,7 @@ class SettingsLogOutPage extends StatelessWidget {
                           ? const Text(
                               "English",
                               style: TextStyle(
-                                  fontSize: 20,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.bold,
                                   fontFamily: "snas",
                                   color: AppColor.red),
@@ -206,7 +208,7 @@ class SettingsLogOutPage extends StatelessWidget {
                           : const Text(
                               "English",
                               style: TextStyle(
-                                  fontSize: 20,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.bold,
                                   fontFamily: "snas",
                                   color: AppColor.black),

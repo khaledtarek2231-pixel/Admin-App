@@ -2,7 +2,7 @@ import 'package:admin_app/core/constant/appcolor.dart';
 import 'package:flutter/material.dart';
 
 ThemeData themeEnglish = ThemeData(
-  scaffoldBackgroundColor: AppColor.primaryColortwo,
+  scaffoldBackgroundColor: AppColor.backgroundcolor,
   primarySwatch: Colors.deepPurple,
   appBarTheme: AppBarTheme(
     backgroundColor: AppColor.primaryColor,
@@ -36,7 +36,7 @@ ThemeData themeEnglish = ThemeData(
 );
 
 ThemeData themeArbic = ThemeData(
-  scaffoldBackgroundColor: AppColor.primaryColortwo,
+  scaffoldBackgroundColor: AppColor.backgroundcolor,
   primarySwatch: Colors.deepPurple,
   appBarTheme: AppBarTheme(
     backgroundColor: AppColor.primaryColor,

@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:admin_app/accesstoken.dart';
+// import 'package:admin_app/accesstoken.dart';
 import 'package:admin_app/binding.dart';
 import 'package:admin_app/core/locallization/changelocal.dart';
 import 'package:admin_app/core/locallization/translation.dart';
@@ -12,7 +12,7 @@ void main() async {
   HttpOverrides.global = MyHttpOverrides();
   WidgetsFlutterBinding.ensureInitialized();
   await initServices();
-  await getAccessToken();
+  // await getAccessToken();
   // await fcmconfig();
   // await requestPermitoin();
   Get.put(LocalController());
@@ -22,7 +22,6 @@ void main() async {
 class MyHttpOverrides extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext? context) {
-    // إعادة تعريف التحقق من الشهادات لتجاوزها
     return super.createHttpClient(context)
       ..badCertificateCallback =
           (X509Certificate cert, String host, int port) => true;
@@ -39,7 +38,7 @@ class MyApp extends StatelessWidget {
       translations: MyTransaction(),
       locale: controller.language,
       debugShowCheckedModeBanner: false,
-      title: 'Ecommerce',
+      title: 'Admin',
       theme: controller.apptheme,
       initialBinding: MyBinding(),
       getPages: routes,
