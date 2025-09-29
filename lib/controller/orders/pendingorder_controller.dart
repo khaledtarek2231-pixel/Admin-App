@@ -1,8 +1,10 @@
 import 'package:admin_app/core/class/statuesrequest.dart';
+import 'package:admin_app/core/constant/appcolor.dart';
 import 'package:admin_app/core/functions/handlingdatacont.dart';
 import 'package:admin_app/core/servies/servies.dart';
 import 'package:admin_app/data/datasource/remot/orders/pendingorders.dart';
 import 'package:admin_app/data/model/ordersmodel.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PendingOrdersController extends GetxController {
@@ -32,15 +34,15 @@ class PendingOrdersController extends GetxController {
 
   String getStatus(String val) {
     if (val == "0") {
-      return "Await Approval";
+      return "Await Approval.";
     } else if (val == "1") {
-      return "Your Order Has Been Pereper";
+      return "This Order Has Been Pereper.";
     } else if (val == "2") {
-      return "Your Order Ready to Picked Up ";
+      return "This Order Ready to Picked Up.";
     } else if (val == "3") {
-      return "Your Order On The Way";
+      return "This Order On The Way.";
     } else {
-      return "Archive";
+      return "Archive.";
     }
   }
 
@@ -68,22 +70,22 @@ class PendingOrdersController extends GetxController {
     String orderid,
   ) async {
     data.clear();
-    statusRequest = StatusRequest.loading;
+    statusRequest = StatusRequest.success;
     update();
-    var response = await approveOrdersData.approveOrders(
-      myServices.sharedPreferences.getString("id")!,
+    await approveOrdersData.approveOrders(
+      orderid,
       userid,
     );
-    print(
-        "==========================================Controller $response===========================");
-    statusRequest = await handlingdatacontroller(response);
-    if (StatusRequest.success == statusRequest) {
-      if (response['status'] == "success") {
-        refreshPendingOrdersData();
-      } else {
-        statusRequest = StatusRequest.failure;
-      }
-    }
+    Get.snackbar(
+      "Successfully".tr,
+      "This Order has been Approved By You".tr,
+      snackPosition: SnackPosition.TOP,
+      backgroundColor: AppColor.primaryColor,
+      colorText: Colors.black,
+    );
+    refreshPendingOrdersData();
+    update();
+
     update();
   }
 

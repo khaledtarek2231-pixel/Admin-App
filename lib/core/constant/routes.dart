@@ -22,8 +22,10 @@ class AppRoutes {
   static const String addressdetails = "/addressdetails";
   static const String checkOut = "/checkout";
   static const String pendingorders = "/pendingorders";
+  static const String approvalOrdersPage = "/approvalOrdersPage";
   static const String detailsorder = "/detailsorder";
   static const String archiveorders = "/archiveorders";
+  static const String acceptedorders = "/acceptedorders";
   static const String settings = "/settings";
 
   // Categories

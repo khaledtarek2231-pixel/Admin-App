@@ -13,6 +13,7 @@ class CardPendingOrder extends GetView<PendingOrdersController> {
   @override
   Widget build(BuildContext context) {
     Get.put(PendingOrdersController());
+
     return Card(
       child: Container(
         padding: const EdgeInsets.all(15),
@@ -100,44 +101,44 @@ class CardPendingOrder extends GetView<PendingOrdersController> {
                                 fontSize: 20, fontWeight: FontWeight.bold),
                           ),
                         ),
-                        if (ordersModel.orderStatus == 0)
-                          MaterialButton(
-                            minWidth: 120,
-                            color: AppColor.green,
-                            textColor: AppColor.black,
-                            onPressed: () {
-                              controller.approveorders(
-                                  ordersModel.ordersUserid.toString(),
-                                  ordersModel.ordersId.toString());
-                            },
-                            child: const Text(
-                              "Approve",
-                              style: TextStyle(
-                                  fontSize: 22, fontWeight: FontWeight.bold),
-                            ),
-                          ),
+                        // if (ordersModel.orderStatus == 0)
+                        //   MaterialButton(
+                        //     minWidth: 120,
+                        //     color: AppColor.green,
+                        //     textColor: AppColor.black,
+                        //     onPressed: () {
+                        //       controller.approveorders(
+                        //           ordersModel.ordersUserid.toString(),
+                        //           ordersModel.ordersId.toString());
+                        //     },
+                        //     child: const Text(
+                        //       "Approve",
+                        //       style: TextStyle(
+                        //           fontSize: 22, fontWeight: FontWeight.bold),
+                        //     ),
+                        //   ),
                       ],
                     ),
-                    if (ordersModel.orderStatus == 0)
-                      MaterialButton(
-                          color: AppColor.primaryColor,
-                          textColor: AppColor.white,
-                          onPressed: () {},
-                          child: const Row(
-                            children: [
-                              Text(
-                                "Delete ",
-                                style: TextStyle(
-                                    color: AppColor.white,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Icon(
-                                Icons.delete_outline_rounded,
-                                color: AppColor.white,
-                              )
-                            ],
-                          )),
+                    // if (ordersModel.orderStatus == 0)
+                    //   MaterialButton(
+                    //       color: AppColor.primaryColor,
+                    //       textColor: AppColor.white,
+                    //       onPressed: () {},
+                    //       child: const Row(
+                    //         children: [
+                    //           Text(
+                    //             "Delete ",
+                    //             style: TextStyle(
+                    //                 color: AppColor.white,
+                    //                 fontSize: 20,
+                    //                 fontWeight: FontWeight.bold),
+                    //           ),
+                    //           Icon(
+                    //             Icons.delete_outline_rounded,
+                    //             color: AppColor.white,
+                    //           )
+                    //         ],
+                    //       )),
                   ],
                 ),
               ],

@@ -57,6 +57,19 @@ class SettingsLogOutPage extends StatelessWidget {
                   children: [
                     ListTile(
                       onTap: () {
+                        Get.toNamed(AppRoutes.approvalOrdersPage);
+                      },
+                      title: Text(
+                        "Order Approval".tr,
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold),
+                      ),
+                      trailing: const Icon(Icons.pending_outlined),
+                    ),
+                    ListTile(
+                      onTap: () {
                         Get.toNamed(AppRoutes.pendingorders);
                       },
                       title: Text(
@@ -69,7 +82,9 @@ class SettingsLogOutPage extends StatelessWidget {
                       trailing: const Icon(Icons.pending_outlined),
                     ),
                     ListTile(
-                      onTap: () {},
+                      onTap: () {
+                        Get.toNamed(AppRoutes.acceptedorders);
+                      },
                       title: Text(
                         "Accepted Orders".tr,
                         style: const TextStyle(

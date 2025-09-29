@@ -100,24 +100,24 @@ class CardAcceptedOrder extends GetView<AcceptedOrdersController> {
                                 fontSize: 20, fontWeight: FontWeight.bold),
                           ),
                         ),
-                        if (ordersModel.ordersType == 1 &&
-                            ordersModel.orderStatus == 1)
-                          MaterialButton(
-                            minWidth: 120,
-                            color: AppColor.primaryColor,
-                            textColor: AppColor.white,
-                            onPressed: () {
-                              controller.doneOrder(
-                                  ordersModel.ordersId.toString(),
-                                  ordersModel.ordersUserid.toString(),
-                                  ordersModel.ordersType.toString());
-                            },
-                            child: const Text(
-                              "Done Order",
-                              style: TextStyle(
-                                  fontSize: 22, fontWeight: FontWeight.bold),
-                            ),
-                          ),
+                        // if (ordersModel.ordersType == 1 &&
+                        //     ordersModel.orderStatus == 1)
+                        //   MaterialButton(
+                        //     minWidth: 120,
+                        //     color: AppColor.primaryColor,
+                        //     textColor: AppColor.white,
+                        //     onPressed: () {
+                        //       controller.doneOrder(
+                        //           ordersModel.ordersId.toString(),
+                        //           ordersModel.ordersUserid.toString(),
+                        //           ordersModel.ordersType.toString());
+                        //     },
+                        //     child: const Text(
+                        //       "Done Order",
+                        //       style: TextStyle(
+                        //           fontSize: 22, fontWeight: FontWeight.bold),
+                        //     ),
+                        //   ),
                       ],
                     ),
                     // if (ordersModel.orderStatus == 0)
